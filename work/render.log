@@ -1,0 +1,45 @@
+frame 0
+frame 90
+frame 180
+frame 270
+frame 360
+frame 450
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/tmp/hoplite/workspace/repo-repo_1452017228_gh_inst_180316654/work/render.py", line 1219, in render
+    group(ctx, drawD, t, seg(t, 16.2, 16.45) * (1 - seg(t, 23.95, 24.3)), scale=lerp(0.86, 1.0, ip) * lerp(1.0, 0.7, op), cy=900)
+  File "/tmp/hoplite/workspace/repo-repo_1452017228_gh_inst_180316654/work/render.py", line 1160, in group
+    fn(ctx, t)
+  File "/tmp/hoplite/workspace/repo-repo_1452017228_gh_inst_180316654/work/render.py", line 1218, in drawD
+    def drawD(c, tt): c.translate(0, ty); draw_D(c, tt)
+                                          ^^^^^^^^^^^^^
+  File "/tmp/hoplite/workspace/repo-repo_1452017228_gh_inst_180316654/work/render.py", line 1050, in draw_D
+    draw_icon(ctx, icon_elder, cx - 40 + 18 * math.sin(walk * 3), cy + 8, 230 * eout(seg(t, T_DIAB, T_DIAB + 0.4)), (0.9, 0.9, 0.88, p), phase=t * 4)
+  File "/tmp/hoplite/workspace/repo-repo_1452017228_gh_inst_180316654/work/render.py", line 319, in draw_icon
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(size / 100, size / 100)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cairo.Error: invalid matrix (not invertible)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/hoplite/workspace/repo-repo_1452017228_gh_inst_180316654/work/render.py", line 1253, in <module>
+    for k, fr in enumerate(pool.imap(render, range(N), chunksize=3)):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 423, in <genexpr>
+    return (item for chunk in result for item in chunk)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 873, in next
+    raise value
+cairo.Error: invalid matrix (not invertible)
+
+real	0m39.021s
+user	0m44.420s
+sys	0m7.270s
