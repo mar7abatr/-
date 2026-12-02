@@ -1,0 +1,5 @@
+	input_i=-19.39
+	input_tp=0.04
+	input_lra=7.00
+	input_thresh=-30.09
+	target_offset=0.18
